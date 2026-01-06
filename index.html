@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CELESTE</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+
+  <!-- TELA DE REGISTRO -->
+  <div id="telaRegistro" class="tela tela-grande">
+    <h1>Registrar Conta</h1>
+    <label>Usuário <input type="text" id="regUsuario"></label>
+    <label>Senha <input type="password" id="regSenha"></label>
+    <button id="btnRegistrar">Registrar</button>
+    <p>Já tem conta? <span id="linkLogin">Faça login</span></p>
+    <p id="msgRegistro" class="msg"></p>
+  </div>
+
+  <!-- TELA DE LOGIN -->
+  <div id="telaLogin" class="tela tela-grande hidden">
+    <h1>Login</h1>
+    <label>Usuário <input type="text" id="loginUsuario"></label>
+    <label>Senha <input type="password" id="loginSenha"></label>
+    <button id="btnLogin">Login</button>
+    <p>Não tem conta? <span id="linkRegistro">Registrar</span></p>
+    <p id="msgLogin" class="msg"></p>
+  </div>
+
+  <!-- TELA DE INVENTÁRIO DE FICHAS -->
+  <div id="telaInventario" class="tela hidden">
+    <h1>Suas Fichas <span id="contadorFichas">0</span>/50</h1>
+    <button id="btnCriarFicha" class="btn-inventario">Criar Ficha</button>
+    <div id="listaFichas" class="grid-fichas"></div>
+  </div>
+
+  <!-- TELA PRINCIPAL DO C.R.I.S -->
+  <div id="telaCRIS" class="hidden">
+    <header class="header-dashboard">
+      <h1 class="titulo-dashboard">CELESTE</h1>
+      <h2 class="subtitulo-dashboard">Criação de Personagem</h2>
+      <button id="btnVoltarInventario" class="btn-inventario">Voltar</button>
+    </header>
+
+    <main class="layout">
+      <!-- COLUNA ESQUERDA -->
+      <section class="coluna esquerda">
+        <div class="card">
+          <h2>Características Básicas</h2>
+          <label class="campo-longo">Nome <input type="text" id="nomePersonagem"></label>
+          <label>Idade <input type="number" id="idadePersonagem"></label>
+          <label class="campo-longo">Altura <input type="text" id="alturaPersonagem"></label>
+          <label>Aparência <textarea id="aparenciaPersonagem"></textarea></label>
+        </div>
+
+        <div class="card">
+          <h2>Status</h2>
+          <div class="status-row">
+            <label>PV <input type="number" id="pvAtual"> / <input type="number" id="pvMax" readonly></label>
+            <label>Stamina <input type="number" id="staminaAtual"> / <input type="number" id="staminaMax" readonly></label>
+            <label>Bônus PV <input type="number" id="bonusPVInput"></label>
+            <label>Bônus Stamina <input type="number" id="bonusStaminaInput"></label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Nível / XP</h2>
+          <label>Nível <input type="number" id="nivel" value="1"></label>
+          <label>XP <input type="number" id="xpAtual"> / <input type="number" id="xpMax"></label>
+        </div>
+
+        <div class="card">
+          <h2>Atributos</h2>
+          <label class="atributo">Força <input type="number" id="forca"></label>
+          <label class="atributo">Destreza <input type="number" id="destreza"></label>
+          <label class="atributo">Constituição <input type="number" id="constituicao"></label>
+          <label class="atributo">Inteligência <input type="number" id="inteligencia"></label>
+          <label class="atributo">Sentidos <input type="number" id="sentidos"></label>
+          <label class="atributo">Carisma <input type="number" id="carisma"></label>
+        </div>
+      </section>
+
+      <!-- COLUNA CENTRO -->
+      <section class="coluna centro">
+        <div class="card">
+          <h2>Perícias</h2>
+
+          <h3>Força</h3>
+          <label class="pericia">Briga <input type="number"></label>
+          <label class="pericia">Armas Pesadas <input type="number"></label>
+          <label class="pericia">Brutalidade <input type="number"></label>
+
+          <h3>Destreza</h3>
+          <label class="pericia">Furtividade <input type="number"></label>
+          <label class="pericia">Armas Leves <input type="number"></label>
+          <label class="pericia">Roubo <input type="number"></label>
+          <label class="pericia">Esquiva <input type="number"></label>
+          <label class="pericia">Pontaria <input type="number"></label>
+
+          <h3>Inteligência</h3>
+          <label class="pericia">Conhecimento Geral <input type="number"></label>
+          <label class="pericia">Magia <input type="number"></label>
+          <label class="pericia">Investigação <input type="number"></label>
+          <label class="pericia">Medicina <input type="number"></label>
+          <label class="pericia">Linguística <input type="number"></label>
+
+          <h3>Sentidos</h3>
+          <label class="pericia">Percepção <input type="number"></label>
+          <label class="pericia">Intuição <input type="number"></label>
+          <label class="pericia">Sobrevivência <input type="number"></label>
+
+          <h3>Carisma</h3>
+          <label class="pericia">Persuasão <input type="number"></label>
+          <label class="pericia">Intimidação <input type="number"></label>
+          <label class="pericia">Enganação <input type="number"></label>
+          <label class="pericia">Sedução <input type="number"></label>
+        </div>
+      </section>
+
+      <!-- COLUNA DIREITA -->
+      <section class="coluna direita">
+        <div class="card">
+          <h2>Itens</h2>
+          <textarea></textarea>
+        </div>
+
+        <div class="card">
+          <h2>Habilidades</h2>
+          <textarea></textarea>
+        </div>
+
+        <div class="card">
+          <h2>Anotações</h2>
+          <textarea></textarea>
+        </div>
+
+        <button id="btnSalvar" class="btn-inventario">Salvar Ficha</button>
+      </section>
+    </main>
+  </div>
+
+  <script src="./src/main.js"></script>
+</body>
+</html>
